@@ -2,7 +2,8 @@
 title = "Sandboxing Jobs Without Root, Daemons or Setuid"
 date = "2026-12-14T00:00:00+13:00"
 type = "post"
-slug = "gvx-one-sandbox"
+slug = "gvx-sandboxing-without-root"
+aliases = ["/2026/12/14/gvx-one-sandbox/"]
 draft = false
 categories = ["Code"]
 tags = ["go", "golang", "gvisor", "sandbox", "containers", "nfs", "benchmark"]

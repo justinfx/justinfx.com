@@ -1,9 +1,9 @@
 +++
 title = "Sandboxing Jobs Without Root, Daemons or Setuid"
-date = "2026-12-20T00:00:00+13:00"
+date = "2026-12-14T00:00:00+13:00"
 type = "post"
 slug = "gvx-one-sandbox"
-draft = true
+draft = false
 categories = ["Code"]
 tags = ["go", "golang", "gvisor", "sandbox", "containers", "nfs", "benchmark"]
 excerpt = "We use Docker, k8s and bwrap for different kinds of sandboxing. I tested whether gvx, a new gVisor-based runner, could stand in for all three on our NFS workstations and render nodes."

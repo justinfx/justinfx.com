@@ -1,5 +1,5 @@
 +++
-title = "One Sandbox in Place of Three?"
+title = "Sandboxing Jobs Without Root, Daemons or Setuid"
 date = "2026-12-20T00:00:00+13:00"
 type = "post"
 slug = "gvx-one-sandbox"

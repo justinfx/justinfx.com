@@ -112,8 +112,8 @@ The PRs, if you want to dig into any of them:
 - [#376](https://github.com/gfire-sigs/gvx/pull/376): fewer NFS round trips (merged)
 - [#377](https://github.com/gfire-sigs/gvx/pull/377): host permissions, links and scratch writes on overlays (merged)
 - [#452](https://github.com/gfire-sigs/gvx/pull/452): GPU support (merged)
-- [#517](https://github.com/gfire-sigs/gvx/pull/517): map host files directly
-- [#518](https://github.com/gfire-sigs/gvx/pull/518): huge pages
+- [#517](https://github.com/gfire-sigs/gvx/pull/517): map host files directly (merged)
+- [#518](https://github.com/gfire-sigs/gvx/pull/518): huge pages (merged)
 - [gVisor #18630](https://github.com/gvisor/gvisor/pull/18630): Pascal GPU support in gVisor's GPU layer (in review)
 
 The link one was the real blocker. Without it, our project trees weren't usable at all.

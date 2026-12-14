@@ -100,7 +100,7 @@ Most numbers are medians of 3 runs. The CI, Compose and GPU numbers are single r
 
 Out of the box, gvx didn't work on our trees. The absolute links were hidden, and looking one up returned "permission denied". Files were created 0600, and jobs only got their primary group. Each of those is a hard stop for us.
 
-So I patched what I hit and sent it upstream. gvx is a new project, but the maintainers have been active in accepting the patches. Six are merged. Three are in review: two performance ones in gvx, and the Pascal GPU fix in gVisor.
+So I patched what I hit and sent it upstream. gvx is a new project, but the maintainers have been active in accepting the patches. Seven are merged. Two are in review: a huge pages one in gvx, and the Pascal GPU fix in gVisor.
 
 {{< svg "uploads/2026/12/patches.svg" "What I hit, and the upstream PR that fixed each." >}}
 
@@ -112,7 +112,7 @@ The PRs, if you want to dig into any of them:
 - [#376](https://github.com/gfire-sigs/gvx/pull/376): fewer NFS round trips (merged)
 - [#377](https://github.com/gfire-sigs/gvx/pull/377): host permissions, links and scratch writes on overlays (merged)
 - [#452](https://github.com/gfire-sigs/gvx/pull/452): GPU support (merged)
-- [#517](https://github.com/gfire-sigs/gvx/pull/517): map host files directly (in review)
+- [#517](https://github.com/gfire-sigs/gvx/pull/517): map host files directly
 - [#518](https://github.com/gfire-sigs/gvx/pull/518): huge pages (in review)
 - [gVisor #18630](https://github.com/gvisor/gvisor/pull/18630): Pascal GPU support in gVisor's GPU layer (in review)
 

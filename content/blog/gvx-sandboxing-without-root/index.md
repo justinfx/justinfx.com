@@ -100,7 +100,7 @@ Most numbers are medians of 3 runs. The CI, Compose and GPU numbers are single r
 
 Out of the box, gvx didn't work on our trees. The absolute links were hidden, and looking one up returned "permission denied". Files were created 0600, and jobs only got their primary group. Each of those is a hard stop for us.
 
-So I patched what I hit and sent it upstream. gvx is a new project, but the maintainers have been active in accepting the patches. Eight are merged. One is in review: the Pascal GPU fix in gVisor.
+So I patched what I hit and sent it upstream. gvx is a new project, but the maintainers have been active in accepting the patches. Nine are merged, including a driver version registration in gVisor. One is in review: the Pascal GPU fix, also in gVisor.
 
 {{< svg "uploads/2026/12/patches.svg" "What I hit, and the upstream PR that fixed each." >}}
 
@@ -114,6 +114,7 @@ The PRs, if you want to dig into any of them:
 - [#452](https://github.com/gfire-sigs/gvx/pull/452): GPU support (merged)
 - [#517](https://github.com/gfire-sigs/gvx/pull/517): map host files directly (merged)
 - [#518](https://github.com/gfire-sigs/gvx/pull/518): huge pages (merged)
+- [gVisor #18329](https://github.com/gvisor/gvisor/pull/18329): register NVIDIA driver 570.211.01 in gVisor's GPU layer (merged)
 - [gVisor #18630](https://github.com/gvisor/gvisor/pull/18630): Pascal GPU support in gVisor's GPU layer (in review)
 
 The link one was the real blocker. Without it, our project trees weren't usable at all.
@@ -213,6 +214,8 @@ All six services were healthy, and the three JVM services answered HTTP about 20
 ### GPU jobs
 
 `--gpus=all` passes the host's NVIDIA GPUs through, with the host driver installed as usual. An 8192 fp16 matrix multiply ran at host speed, about 82 TFLOPS on an RTX A5000. That makes it a strong candidate for future agentic workloads.
+
+gVisor only accepts driver versions it knows the interface for, and our 570.211.01 driver wasn't one of them. It matched 570.195.03, so it ran with `--gpu-driver-version=570.195.03` until [gVisor #18329](https://github.com/gvisor/gvisor/pull/18329) added it.
 
 {{< svg "uploads/2026/12/gpu.svg" "GPU work in gvx as a share of host speed, on an RTX A5000." >}}
 
